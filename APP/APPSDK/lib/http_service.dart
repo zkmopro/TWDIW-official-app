@@ -24,12 +24,12 @@ class HttpService {
         };
       } else {
         if (data['resp_code'] != null) {
-          return {'error': data['resp_code']};
+          return {'error': data['resp_code'].toString()};
         }
         return {'error': response.statusCode.toString()};
       }
     } catch (e) {
-      return {'error': 9999};
+      return {'error': '9999'};
     }
   }
 
@@ -44,12 +44,12 @@ class HttpService {
         return {'credentialMetadata': data};
       } else {
         if (data['resp_code'] != null) {
-          return {'error': data['resp_code']};
+          return {'error': data['resp_code'].toString()};
         }
         return {'error': response.statusCode.toString()};
       }
     } catch (e) {
-      return {'error': 9999};
+      return {'error': '9999'};
     }
   }
 
@@ -80,12 +80,12 @@ class HttpService {
         return {'access_token': accessToken, 'c_nonce': c_nonce};
       } else {
         if (data['resp_code'] != null) {
-          return {'error': data['resp_code']};
+          return {'error': data['resp_code'].toString()};
         }
         return {'error': response.statusCode.toString()};
       }
     } catch (e) {
-      return {'error': 9999};
+      return {'error': '9999'};
     }
   }
 
@@ -117,12 +117,12 @@ class HttpService {
         return {'credential': credential};
       } else {
         if (data['resp_code'] != null) {
-          return {'error': data['resp_code']};
+          return {'error': data['resp_code'].toString()};
         }
         return {'error': response.statusCode.toString()};
       }
     } catch (e) {
-      return {'error': 9999};
+      return {'error': '9999'};
     }
   }
 
@@ -139,13 +139,13 @@ class HttpService {
 
           return {'data': status};
         } else {
-          return {'error': data['code']};
+          return {'error': data['code'].toString()};
         }
       } else {
         return {'error': response.statusCode.toString()};
       }
     } catch (e) {
-      return {'error': 9999};
+      return {'error': '9999'};
     }
   }
 
@@ -159,12 +159,12 @@ class HttpService {
         return {'statusList': statusList};
       } else {
         if (data['code'] != null) {
-          return {'error': data['code']};
+          return {'error': data['code'].toString()};
         }
         return {'error': response.statusCode.toString()};
       }
     } catch (e) {
-      return {'error': 9999};
+      return {'error': '9999'};
     }
   }
 
@@ -180,13 +180,13 @@ class HttpService {
           final dids = data['data']['dids'];
           return {'dids': dids, 'count': data['data']['count']};
         } else {
-          return {'error': data['code']};
+          return {'error': data['code'].toString()};
         }
       } else {
         return {'error': response.statusCode.toString()};
       }
     } catch (e) {
-      return {'error': 9999};
+      return {'error': '9999'};
     }
   }
 
@@ -202,12 +202,12 @@ class HttpService {
       } else {
         final data = json.decode(response.body);
         if (data['code'] != null) {
-          return {'error': data['code']};
+          return {'error': data['code'].toString()};
         }
         return {'error': response.statusCode.toString()};
       }
     } catch (e) {
-      return {'error': 9999};
+      return {'error': '9999'};
     }
   }
 
@@ -233,13 +233,13 @@ class HttpService {
         if (data['code'] == 0) {
           return data;
         } else {
-          return {'error': data['code']};
+          return {'error': data['code'].toString()};
         }
       } else {
         return {'error': response.statusCode.toString()};
       }
     } catch (e) {
-      return {'error': 9999};
+      return {'error': '9999'};
     }
   }
 
@@ -266,12 +266,12 @@ class HttpService {
         return {'qr_code': data['qr_code'], 'link': data['link']};
       } else {
         if (data['code'] != null) {
-          return {'error': data['code']};
+          return {'error': data['code'].toString()};
         }
         return {'error': response.statusCode.toString()};
       }
     } catch (e) {
-      return {'error': 9999};
+      return {'error': '9999'};
     }
   }
 
@@ -299,12 +299,12 @@ class HttpService {
       } else {
         final data = json.decode(utf8.decode(response.bodyBytes));
         if (data['code'] != null) {
-          return {'error': data['code']};
+          return {'error': data['code'].toString()};
         }
         return {'error': response.statusCode.toString()};
       }
     } catch (e) {
-      return {'error': 9999};
+      return {'error': '9999'};
     }
   }
 }

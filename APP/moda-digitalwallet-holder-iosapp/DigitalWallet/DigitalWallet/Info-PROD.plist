@@ -25,6 +25,11 @@
 		<string>NotoSansTC-SemiBold.ttf</string>
 		<string>NotoSansTC-Thin.ttf</string>
 	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -59,23 +59,23 @@ class Config: NSObject {
     }
     
     // 範例網址，請替換為實際使用的網址
-    static let CORPORTE_WEBSITE_URL = "https://example.com"
+    static let CORPORTE_WEBSITE_URL = "https://issuer-sandbox.wallet.gov.tw/"
     /**常見問題*/
-    static let CORPORTE_WEBSITE_QA_URL = "https://example.com/qa.html"
+    static let CORPORTE_WEBSITE_QA_URL = "https://issuer-sandbox.wallet.gov.tw/qa.html"
     /**問題回報網站*/
-    static let QUESTION_REPORT_URL = "https://example.com/feedback"
+    static let QUESTION_REPORT_URL = "https://issuer-sandbox.wallet.gov.tw/feedback"
 
     static var FRONTEND_URL: String {
         switch Config.environmentType {
         case .PROD:
-            return "https://example.com/frontend"
+            return "https://frontend-uat.wallet.gov.tw"
         }
     }
-    
+
     enum Environment: String {
         case PROD = "PROD"
     }
-    
+
     /**取得當前運行環境*/
     static var environmentType: Environment {
         return .PROD

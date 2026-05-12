@@ -9,7 +9,7 @@ import 'utils/utils.dart';
 class DIDKeyGenerator {
   // 定義與原生端通信的 MethodChannel，keyxentic 為通訊標籤
   static const kxPlatform =
-      MethodChannel('com.example.flutter_method_channel_example/keyxentic');
+      MethodChannel('com.flutter_method_channel/gov.moda.dw');
 
   Utils utils = Utils();
 

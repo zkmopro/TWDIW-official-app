@@ -1,0 +1,25 @@
+# Flutter build outputs
+build/
+output/
+
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+
+# iOS generated
+.ios/
+output/ios
+
+# Android generated
+.android/
+.gradle/
+local.properties
+*.apk
+*.aab
+
+# IDE
+.idea/
+.vscode/
+*.iml

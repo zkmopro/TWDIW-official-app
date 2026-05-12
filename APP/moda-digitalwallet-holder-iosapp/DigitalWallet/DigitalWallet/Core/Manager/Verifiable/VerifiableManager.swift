@@ -551,7 +551,7 @@ extension VerifiableManager{
                             }
                             /*無法轉換*/
                             else {
-                                
+
                                 let message: String = "[\(resultCode)]：\(NSLocalizedString("SDKUnknownErrorReason", comment: ""))"
                                 continuation.resume(throwing: DIDError.responseError(code: resultCode, message: message))
                             }
@@ -564,7 +564,7 @@ extension VerifiableManager{
                             }
                             /*代碼表對應不到*/
                             else{
-                                
+
                                 let message: String = "[\(resultCode)-\(resultMessage)]：\(NSLocalizedString("SDKUnknownErrorReason", comment: ""))"
                                 continuation.resume(throwing: DIDError.responseError(code: resultCode, message: message))
                             }
@@ -581,11 +581,11 @@ extension VerifiableManager{
                                     continuation.resume(returning: baseModel.data)
                                 } catch {
                                     let message: String = "[\(resultCode)]：\(NSLocalizedString("AppError", comment: ""))"
-                                    
+
                                     continuation.resume(throwing: DIDError.responseError(code: resultCode, message: message))
                                 }
                             } else {
-                                
+
                                 let message: String = "[\(resultCode)]：\(NSLocalizedString("SDKUnknownErrorReason", comment: ""))"
                                 continuation.resume(throwing: DIDError.responseError(code: resultCode, message: message))
                             }

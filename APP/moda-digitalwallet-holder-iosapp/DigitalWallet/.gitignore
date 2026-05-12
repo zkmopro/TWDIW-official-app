@@ -1,0 +1,16 @@
+# CocoaPods
+Pods/
+Podfile.lock
+
+# Flutter xcframework build outputs
+DigitalWallet/Resources/Framework/App.xcframework/
+DigitalWallet/Resources/Framework/Flutter.xcframework/
+
+# Xcode build output
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# macOS
+.DS_Store

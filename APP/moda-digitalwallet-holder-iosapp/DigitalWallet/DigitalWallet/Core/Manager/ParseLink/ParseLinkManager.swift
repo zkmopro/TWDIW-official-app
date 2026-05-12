@@ -94,8 +94,17 @@ class ParseLinkManager: ParseLinkProtocol {
     }
     
     private func decodeInnerDeeplink(from base64Param: String) -> String {
-        guard let percentDecoded = base64Param.removingPercentEncoding,
-              let data = Data(base64Encoded: percentDecoded),
+        guard let percentDecoded = base64Param.removingPercentEncoding else {
+            print("[ParseLinkManager] decodeInnerDeeplink: removingPercentEncoding failed")
+            return ""
+        }
+        // Convert URL-safe base64 (-_) to standard base64 (+/)
+        let standardBase64 = percentDecoded
+            .replacingOccurrences(of: "-", with: "+")
+            .replacingOccurrences(of: "_", with: "/")
+        let remainder = standardBase64.count % 4
+        let padded = remainder == 0 ? standardBase64 : standardBase64 + String(repeating: "=", count: 4 - remainder)
+        guard let data = Data(base64Encoded: padded),
               let innerString = String(data: data, encoding: .utf8) else {
             return ""
         }

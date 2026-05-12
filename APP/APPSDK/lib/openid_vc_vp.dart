@@ -11,7 +11,7 @@ import 'http_service.dart';
 /// 此類別用於封裝 OpenID VC/VP 的相關資料與邏輯。
 class OpenidVcVp {
   static const kxPlatform =
-      MethodChannel('com.example.flutter_method_channel_example/keyxentic');
+      MethodChannel('com.flutter_method_channel/gov.moda.dw');
   HttpService httpService = HttpService();
   Utils utils = Utils();
 //VC
@@ -134,6 +134,8 @@ class OpenidVcVp {
         }
       } else if (issStatus['error'] == 9999) {
         return utils.response(code: '2', message: 'API FAIL');
+      } else {
+        print('[verifyVC] getVCIssStatus error: ${issStatus['error']}');
       }
 
       // VC是否有效
@@ -145,6 +147,8 @@ class OpenidVcVp {
               vcPayload['vc']['credentialStatus'], vcListToken);
         } else if (vcListToken['error'] == 9999) {
           return utils.response(code: '2', message: 'API FAIL');
+        } else {
+          print('[verifyVC] getVCList error: ${vcListToken['error']}');
         }
       } else {
         for (var item in vcPayload['vc']['credentialStatus']) {
@@ -397,6 +401,9 @@ class OpenidVcVp {
   /// 此方法負責執行 解析申請VP Qrcode
   Future<String> parseVPQrcode(String qrCode, String frontUrl) async {
     try {
+      if (qrCode.isEmpty || !qrCode.contains('request_uri=')) {
+        return utils.response(code: '1', message: 'Invalid VP QR code: $qrCode');
+      }
       final verifier102i = qrCode.split('request_uri=')[1].split('&')[0];
       final decoded102i = Uri.decodeFull(verifier102i);
 
