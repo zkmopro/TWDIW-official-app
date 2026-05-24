@@ -16,9 +16,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         
         // 判斷是否透過cross app啟動
-        if let urlContext = connectionOptions.urlContexts.first,
-           let parseLinkManager = AppDelegate.shared.container.resolve(ParseLinkManager.self) {
-            parseLinkManager.crossAppCurrentValueSubject.send(.crossAppActive(url: urlContext.url, isShowFullScreen: false))
+        if let urlContext = connectionOptions.urlContexts.first {
+            if !handleZkProofResultIfNeeded(urlContext.url),
+               let parseLinkManager = AppDelegate.shared.container.resolve(ParseLinkManager.self) {
+                parseLinkManager.crossAppCurrentValueSubject.send(.crossAppActive(url: urlContext.url, isShowFullScreen: false))
+            }
         }
         
         // 判斷是否透過Universal Link啟動
@@ -75,11 +77,28 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
     
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-        guard let url = URLContexts.first?.url,
-              let parseLinkManager = AppDelegate.shared.container.resolve(ParseLinkManager.self) else {
-            return
-        }
+        guard let url = URLContexts.first?.url else { return }
+
+        if handleZkProofResultIfNeeded(url) { return }
+
+        guard let parseLinkManager = AppDelegate.shared.container.resolve(ParseLinkManager.self) else { return }
         parseLinkManager.crossAppCurrentValueSubject.send(.crossAppActive(url: url, isShowFullScreen: false))
+    }
+
+    /// Returns true and forwards the proof to ZkProofCallbackManager if the URL
+    /// is modadigitalwallet://zkproof-result?proof=<base64>
+    @discardableResult
+    private func handleZkProofResultIfNeeded(_ url: URL) -> Bool {
+        guard url.scheme == "modadigitalwallet",
+              url.host == "zkproof-result",
+              let proof = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                  .queryItems?.first(where: { $0.name == "proof" })?.value else {
+            return false
+        }
+        Task { @MainActor in
+            ZkProofCallbackManager.shared.receiveProof(proof)
+        }
+        return true
     }
     
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {

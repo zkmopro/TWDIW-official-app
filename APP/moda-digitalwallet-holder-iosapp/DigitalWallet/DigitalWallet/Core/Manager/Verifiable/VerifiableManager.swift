@@ -68,7 +68,12 @@ class VerifiableManager: VerifiableManagerProtocol {
         }
         
         let applyVCData: ApplyVCDataResponse = try await applyVC(didFile: didFile, qrCode: qrcode, otp: otp)
-        
+
+        if let encoded = try? JSONEncoder().encode(applyVCData),
+           let json = String(data: encoded, encoding: .utf8) {
+            print("[VerifiableManager] credential received: \(json)")
+        }
+
         return applyVCData
     }
     
@@ -146,6 +151,24 @@ class VerifiableManager: VerifiableManagerProtocol {
         }
         
         let reqT: String = parseData.reqT
+
+        selectVCs.enumerated().forEach { index, selectVC in
+            print("[VerifiableManager] VP credential[\(index)] fields=\(selectVC.field) vc=\(selectVC.vc)")
+        }
+
+        let zkProofBase64 = await sendCredentialsToZkIDApp(selectVCs)
+        if let proofB64 = zkProofBase64 {
+            let decoded = proofB64.removingPercentEncoding ?? proofB64
+            if let data = Data(base64Encoded: decoded),
+               let json = try? JSONSerialization.jsonObject(with: data),
+               let pretty = try? JSONSerialization.data(withJSONObject: json, options: .prettyPrinted),
+               let prettyStr = String(data: pretty, encoding: .utf8) {
+                print("[VerifiableManager] ZK proof from zkID:\n\(prettyStr)")
+            } else {
+                print("[VerifiableManager] ZK proof from zkID (raw): \(proofB64)")
+            }
+        }
+
         let result: Bool = try await generateVP(reqT: reqT, didFile: didFile, vcs: selectVCs, customData: customData)
         
         return result
@@ -348,6 +371,24 @@ extension VerifiableManager{
         return try await callSDK(method: Config.DID.parseVPQrcode, arguments: arguments)!
     }
     
+    /// Open the zkID (OpenAC) app with the SD-JWT credential, then await the proof
+    /// it sends back via modadigitalwallet://zkproof-result.
+    /// Returns nil if zkID is not installed.
+    @MainActor
+    private func sendCredentialsToZkIDApp(_ vcs: [SelectVC]) async -> String? {
+        guard let firstVC = vcs.first else { return nil }
+        guard let encoded = firstVC.vc.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+              let url = URL(string: "openac://zkproof?vc=\(encoded)") else { return nil }
+        guard UIApplication.shared.canOpenURL(url) else {
+            print("[VerifiableManager] zkID app (openac://) not installed, skipping")
+            return nil
+        }
+        await UIApplication.shared.open(url)
+        print("[VerifiableManager] credential sent to zkID — awaiting proof…")
+        let proof = await ZkProofCallbackManager.shared.waitForProof()
+        return proof
+    }
+
     /// dwsdk-402i:持有端(Holder)進行建立VP展示
     /// - Parameters:
     ///   - reqT:
