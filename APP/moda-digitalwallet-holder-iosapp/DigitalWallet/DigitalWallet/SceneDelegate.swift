@@ -14,7 +14,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = (scene as? UIWindowScene) else { return }
-        
+
         // 判斷是否透過cross app啟動
         if let urlContext = connectionOptions.urlContexts.first,
            let parseLinkManager = AppDelegate.shared.container.resolve(ParseLinkManager.self) {

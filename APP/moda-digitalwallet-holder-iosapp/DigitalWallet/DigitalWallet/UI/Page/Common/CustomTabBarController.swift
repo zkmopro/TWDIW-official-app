@@ -86,31 +86,34 @@ class CustomTabBarController: UITabBarController {
         
         viewModel.verifiableCredentialSuccessSubject
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] (applyVC, orgName, cardImageData, displayName, verifyResult, isShowFullScreen) in
+            .sink { [weak self] (applyVC, orgName, cardImageData, displayName, verifyResult, isShowFullScreen, callbackUrl) in
                 guard let self else { return }
                 if isShowFullScreen {
                     presentFullAddingVerifiableCredentialInfo(applyVCData: applyVC,
                                                               orgName: orgName,
                                                               cardImageData: cardImageData,
                                                               displayName: displayName,
-                                                              verifiableCredentailResult: verifyResult)
+                                                              verifiableCredentailResult: verifyResult,
+                                                              callbackUrl: callbackUrl)
                 } else {
                     presentAddingVerifiableCredentialInfo(applyVCData: applyVC,
                                                           orgName: orgName,
                                                           cardImageData: cardImageData,
                                                           displayName: displayName,
-                                                          verifiableCredentailResult: verifyResult)
+                                                          verifiableCredentailResult: verifyResult,
+                                                          callbackUrl: callbackUrl)
                 }
             }.store(in: &cancelSet)
         
         viewModel.verifiablePresentaionSuccessSubject
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] (verifyResp, parseVPData, customFields, resultPageType) in
+            .sink { [weak self] (verifyResp, parseVPData, customFields, resultPageType, callbackUrl) in
                 guard let self else { return }
                 pushToVerifiablePresentation(verifyResp: verifyResp,
                                              parseVPData: parseVPData,
                                              customFields: customFields,
-                                             resultPageType: resultPageType)
+                                             resultPageType: resultPageType,
+                                             callbackUrl: callbackUrl)
             }.store(in: &cancelSet)
         
         viewModel.showScanVCPassthroughSubject
@@ -272,20 +275,22 @@ extension CustomTabBarController {
     private func pushToVerifiablePresentation(verifyResp:VerifiableData,
                                               parseVPData: ParseVPDataResponse,
                                               customFields: [DwModa201iCustomField],
-                                              resultPageType: VerifiablePresentationResult) {
+                                              resultPageType: VerifiablePresentationResult,
+                                              callbackUrl: String? = nil) {
         let wallet = viewModel.repository.wallet
         let respository = AppDelegate.shared.container.resolve(VerifiablePresentationRepository.self,
                                                                arguments: viewModel.repository.wallet.uuid,
                                                                verifyResp,
                                                                parseVPData,
                                                                wallet)!
-        
+
         let viewModel = VerifiablePresentationViewModel(repository: respository,
                                                         userRepository: viewModel.repository,
                                                         biometricVerifyManager: AppDelegate.shared.container.resolve(BiometricVerifyManager.self)!,
                                                         callTabbarProtocol: viewModel,
                                                         resultPageType: resultPageType,
-                                                        customFields: customFields)
+                                                        customFields: customFields,
+                                                        callbackUrl: callbackUrl)
         let vc = VerifiablePresentationViewController(viewModel: viewModel)
         navigationController?.pushViewController(vc, animated: true)
     }
@@ -301,15 +306,17 @@ extension CustomTabBarController {
                                                        orgName: String,
                                                        cardImageData: Data?,
                                                        displayName: String,
-                                                       verifiableCredentailResult: VerifiableCredentailResult?) {
+                                                       verifiableCredentailResult: VerifiableCredentailResult?,
+                                                       callbackUrl: String? = nil) {
         let vc = AddingVerifiableCredentialInfoViewController(applyVCData: applyVCData,
                                                               orgName: orgName,
                                                               cardImageData: cardImageData,
                                                               displayName: displayName,
-                                                              verifiableCredentailResult: verifiableCredentailResult)
+                                                              verifiableCredentailResult: verifiableCredentailResult,
+                                                              callbackUrl: callbackUrl)
         present(vc, animated: true)
     }
-    
+
     /// 顯示加入VC滿版頁面
     /// - Parameters:
     ///   - applyVCData: VC驗證資料
@@ -317,16 +324,19 @@ extension CustomTabBarController {
     ///   - cardImageData: 卡片背景
     ///   - displayName: 顯示姓名
     ///   - verifiableCredentailResult: 驗證結果
+    ///   - callbackUrl: Optional openac:// URL to open after confirmation
     private func presentFullAddingVerifiableCredentialInfo(applyVCData: ApplyVCDataResponse,
                                                            orgName: String,
                                                            cardImageData: Data?,
                                                            displayName: String,
-                                                           verifiableCredentailResult: VerifiableCredentailResult?) {
+                                                           verifiableCredentailResult: VerifiableCredentailResult?,
+                                                           callbackUrl: String? = nil) {
         let vc = AddCertificateSuccessViewController(applyVCData: applyVCData,
                                                      orgName: orgName,
                                                      cardImageData: cardImageData,
                                                      displayName: displayName,
-                                                     verifiableCredentailResult: verifiableCredentailResult)
+                                                     verifiableCredentailResult: verifiableCredentailResult,
+                                                     callbackUrl: callbackUrl)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true)
     }

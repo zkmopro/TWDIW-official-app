@@ -68,7 +68,6 @@ class VerifiableManager: VerifiableManagerProtocol {
         }
         
         let applyVCData: ApplyVCDataResponse = try await applyVC(didFile: didFile, qrCode: qrcode, otp: otp)
-        
         return applyVCData
     }
     
@@ -347,7 +346,6 @@ extension VerifiableManager{
         
         return try await callSDK(method: Config.DID.parseVPQrcode, arguments: arguments)!
     }
-    
     /// dwsdk-402i:持有端(Holder)進行建立VP展示
     /// - Parameters:
     ///   - reqT:

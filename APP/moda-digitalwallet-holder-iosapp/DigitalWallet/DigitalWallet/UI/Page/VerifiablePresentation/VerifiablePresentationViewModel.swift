@@ -23,6 +23,8 @@ class VerifiablePresentationViewModel {
     let callTabbarProtocol: CallTabbarProtocol
     /// 客製化欄位
     var customFields: [DwModa201iCustomField] = []
+    /// openac:// callback URL to open after VP is confirmed
+    var callbackUrl: String? = nil
     
     let updateVerifyButtonSubject = PassthroughSubject<Bool, Never>()
     let isVerifyingSubject = PassthroughSubject<Bool, Never>()
@@ -55,13 +57,15 @@ class VerifiablePresentationViewModel {
          biometricVerifyManager: BiometricVerifyProtocol,
          callTabbarProtocol: CallTabbarProtocol,
          resultPageType: VerifiablePresentationResult,
-         customFields: [DwModa201iCustomField]) {
+         customFields: [DwModa201iCustomField],
+         callbackUrl: String? = nil) {
         self.repository = repository
         self.userRepository = userRepository
         self.biometricVerifyManager = biometricVerifyManager
         self.callTabbarProtocol = callTabbarProtocol
         self.resultPageType = resultPageType
         self.customFields = customFields
+        self.callbackUrl = callbackUrl
         setupList()
     }
     

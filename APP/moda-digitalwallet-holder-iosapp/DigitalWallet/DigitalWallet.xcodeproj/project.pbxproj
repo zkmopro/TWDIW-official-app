@@ -53,6 +53,7 @@
 		421832AE2D5CA29F00C4360F /* SettingItemType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1BA95652CFB11EC00A6B6ED /* SettingItemType.swift */; };
 		421832AF2D5CA29F00C4360F /* DIDDataResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C132191A2CA2A3870044E44C /* DIDDataResponse.swift */; };
 		421832B02D5CA29F00C4360F /* CryptoManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C192EF1B2CDE095600171782 /* CryptoManager.swift */; };
+		A5ZK0001000000000000000A /* ZkProofCallbackManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5ZK0001000000000000000B /* ZkProofCallbackManager.swift */; };
 		421832B12D5CA29F00C4360F /* BaseModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C13219142CA1A0A00044E44C /* BaseModel.swift */; };
 		421832B22D5CA29F00C4360F /* KeyData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C13219172CA1B4C40044E44C /* KeyData.swift */; };
 		421832B32D5CA29F00C4360F /* SettingItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42EA71932CE6F79000E40F56 /* SettingItem.swift */; };
@@ -204,7 +205,7 @@
 		A5EDF2642E68486E00941B5D /* RemindAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5EDF2632E68486E00941B5D /* RemindAlertView.swift */; };
 		A5EDF26C2E68489600941B5D /* RemindAlertView.xib in Resources */ = {isa = PBXBuildFile; fileRef = A5EDF26A2E68489600941B5D /* RemindAlertView.xib */; };
 		A5F40BCA2E096ADE00A65A50 /* SearchTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F40BC92E096AC700A65A50 /* SearchTextField.swift */; };
-		A67062E1E07B69BB4E561AF1 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		A67062E1E07B69BB4E561AF1 /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		C10EDD5E2DF1986B002EA393 /* DeleteWalletSuccessViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10EDD562DF1986B002EA393 /* DeleteWalletSuccessViewController.swift */; };
 		C10EDD5F2DF1986B002EA393 /* DeleteWalletSuccessViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C10EDD572DF1986B002EA393 /* DeleteWalletSuccessViewController.xib */; };
 		C10EDD642DF27ABD002EA393 /* DeleteWalletSuccessViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10EDD602DF27AAD002EA393 /* DeleteWalletSuccessViewModel.swift */; };
@@ -597,7 +598,6 @@
 		C15B05072D79BCB30075E96A /* EnterPinCodeViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EnterPinCodeViewController.xib; sourceTree = "<group>"; };
 		C15B050E2D79C3890075E96A /* EnterPinCodeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnterPinCodeViewModel.swift; sourceTree = "<group>"; };
 		C16C80FF2CF30B8100519680 /* CardOverViewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardOverViewViewModel.swift; sourceTree = "<group>"; };
-		C17EEC242ED6A3810011B73B /* DigitalWallet-RC_UAT.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "DigitalWallet-RC_UAT.entitlements"; sourceTree = "<group>"; };
 		C18640A82CCE1F5A00C06369 /* ImageName.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageName.swift; sourceTree = "<group>"; };
 		C18640B02CCF61B800C06369 /* FontName.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontName.swift; sourceTree = "<group>"; };
 		C1868B4D2DE5681C0020B88E /* CustomNavigationBarAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomNavigationBarAppearance.swift; sourceTree = "<group>"; };
@@ -613,6 +613,7 @@
 		C18EB2562CD4B4DD00393D4B /* UserConsentViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = UserConsentViewController.xib; sourceTree = "<group>"; };
 		C18EB25B2CD4C59900393D4B /* BaseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseViewController.swift; sourceTree = "<group>"; };
 		C192EF1B2CDE095600171782 /* CryptoManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoManager.swift; sourceTree = "<group>"; };
+		A5ZK0001000000000000000B /* ZkProofCallbackManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZkProofCallbackManager.swift; sourceTree = "<group>"; };
 		C192EFB52CDF2CD800171782 /* DatabaseModelProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseModelProtocol.swift; sourceTree = "<group>"; };
 		C192EFC52CE1AEDA00171782 /* CustomTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTabBarController.swift; sourceTree = "<group>"; };
 		C19CD7542E4499C90039BBBE /* Loading.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Loading.json; sourceTree = "<group>"; };
@@ -743,7 +744,7 @@
 			files = (
 				C14B9B0A2E960AEA00098FFE /* Flutter.xcframework in Frameworks */,
 				C1D210AA2D7E8CD2003E8A9D /* moda_digitalwallet_holder_sdk.framework in Frameworks */,
-				A67062E1E07B69BB4E561AF1 /* (null) in Frameworks */,
+				A67062E1E07B69BB4E561AF1 /* BuildFile in Frameworks */,
 				FBBCE30BA2AA524AC4F8E688 /* Pods_DigitalWallet_PROD.framework in Frameworks */,
 				C14B9B0C2E960AEB00098FFE /* App.xcframework in Frameworks */,
 			);
@@ -866,6 +867,7 @@
 				C192EFB82CDF326A00171782 /* SQLIteManager */,
 				C15660FA2C8EB0E40094F742 /* Verifiable */,
 				C192EF1B2CDE095600171782 /* CryptoManager.swift */,
+				A5ZK0001000000000000000B /* ZkProofCallbackManager.swift */,
 				D5564B512DDC58C700E981C8 /* BiometricVerifyManager.swift */,
 				C18B63ED2CA3F0AF00F29C3B /* UserDefaultManager.swift */,
 			);
@@ -1037,13 +1039,13 @@
 			path = Cell;
 			sourceTree = "<group>";
 		};
-		A56118E42E20D67C00B4EB28 /* DwVerIfierMgr401i  */ = {
+		A56118E42E20D67C00B4EB28 /* DwVerIfierMgr401i */ = {
 			isa = PBXGroup;
 			children = (
 				A56118EA2E20D6E500B4EB28 /* DwVerIfierMgr401iRequest.swift */,
 				A56118EF2E20D71D00B4EB28 /* DwVerIfierMgr401iResponse.swift */,
 			);
-			path = "DwVerIfierMgr401i ";
+			path = DwVerIfierMgr401i;
 			sourceTree = "<group>";
 		};
 		A56118F92E20FF4A00B4EB28 /* VP05QRCode */ = {
@@ -1058,13 +1060,13 @@
 			path = VP05QRCode;
 			sourceTree = "<group>";
 		};
-		A561190E2E21155600B4EB28 /* DwVerIfierMgr402i  */ = {
+		A561190E2E21155600B4EB28 /* DwVerIfierMgr402i */ = {
 			isa = PBXGroup;
 			children = (
 				A561190F2E21157400B4EB28 /* DwVerIfierMgr402iRequest.swift */,
 				A56119142E21157D00B4EB28 /* DwVerIfierMgr402iResponse.swift */,
 			);
-			path = "DwVerIfierMgr402i ";
+			path = DwVerIfierMgr402i;
 			sourceTree = "<group>";
 		};
 		A56119322E24A1A600B4EB28 /* JWT */ = {
@@ -2207,6 +2209,7 @@
 				421832AF2D5CA29F00C4360F /* DIDDataResponse.swift in Sources */,
 				C10EDD682DF2C2E3002EA393 /* SettingTableViewCellType.swift in Sources */,
 				421832B02D5CA29F00C4360F /* CryptoManager.swift in Sources */,
+				A5ZK0001000000000000000A /* ZkProofCallbackManager.swift in Sources */,
 				421832B12D5CA29F00C4360F /* BaseModel.swift in Sources */,
 				A5C0B0682E16A72900B812E3 /* MyFavoriteListTitleTableViewCell.swift in Sources */,
 				D53DD61D2E31CEC400EFEB39 /* SearchAddCerificateViewModel.swift in Sources */,
@@ -2365,11 +2368,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "DigitalWallet-PROD.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = "";
+				DEVELOPMENT_TEAM = N3ESL929H7;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/DigitalWallet/Resources/Framework",
@@ -2395,10 +2396,9 @@
 				);
 				MARKETING_VERSION = 1.0.1;
 				OTHER_SWIFT_FLAGS = "-D COCOAPODS -D PROD";
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.digitalwallet;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zkid.digitalwallet;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = digitalwallet_dev;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -2418,11 +2418,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "DigitalWallet-PROD.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = "";
+				DEVELOPMENT_TEAM = N3ESL929H7;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/DigitalWallet/Resources/Framework",
@@ -2448,10 +2446,9 @@
 				);
 				MARKETING_VERSION = 1.0.1;
 				OTHER_SWIFT_FLAGS = "-D COCOAPODS -D PROD";
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.digitalwallet;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zkid.digitalwallet;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = digitalwallet;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;

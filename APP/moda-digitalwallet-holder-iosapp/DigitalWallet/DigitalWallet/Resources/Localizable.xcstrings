@@ -1034,7 +1034,7 @@
       }
     },
     "CustomerPhoneContent" : {
-      "comment" : "(02) 8978-6158",
+      "comment" : "請填入實際客服電話",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1068,7 +1068,7 @@
       }
     },
     "CustomerTimeContent" : {
-      "comment" : "上班日 09:00 - 12:30｜13:30 - 18:00",
+      "comment" : "請填入實際服務時間",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2022,13 +2022,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "找不到符合的憑證 請確認關鍵字再嘗試一次"
+            "value" : "找不到符合的憑證請確認關鍵字再嘗試一次"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "找不到符合的憑證 請確認關鍵字再嘗試一次"
+            "value" : "找不到符合的憑證請確認關鍵字再嘗試一次"
           }
         }
       }

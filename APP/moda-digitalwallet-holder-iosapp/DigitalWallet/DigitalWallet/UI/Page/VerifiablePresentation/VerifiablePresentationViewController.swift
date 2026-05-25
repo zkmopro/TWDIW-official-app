@@ -322,13 +322,14 @@ extension VerifiablePresentationViewController {
     }
     
     func presentResultPage(_ isSuccess: Bool, _ resultPageType: VerifiablePresentationResult) {
-        let viewModel = VerifivationResultsViewModel(repository: viewModel.repository,
-                                                     resultType: resultPageType,
-                                                     customFields: viewModel.customFields)
-        let vc = VerifivationResultsViewController(viewModel: viewModel)
+        let callbackUrl = viewModel.callbackUrl
+        let resultsViewModel = VerifivationResultsViewModel(repository: viewModel.repository,
+                                                            resultType: resultPageType,
+                                                            customFields: viewModel.customFields)
+        let vc = VerifivationResultsViewController(viewModel: resultsViewModel, callbackUrl: callbackUrl)
         vc.resultState = isSuccess ? .success : .fail
         vc.modalPresentationStyle = .overFullScreen
-        
+
         navigationController?.present(vc, animated: true, completion: {
             self.navigationController?.popToRootViewController(animated: true)
         })
