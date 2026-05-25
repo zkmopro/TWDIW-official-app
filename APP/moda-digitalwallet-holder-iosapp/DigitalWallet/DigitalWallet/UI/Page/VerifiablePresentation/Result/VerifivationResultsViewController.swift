@@ -20,11 +20,13 @@ class VerifivationResultsViewController: UIViewController {
     @IBOutlet weak var verifyInfoTableView: UITableView!
     
     var resultState: ResultState = .success
-    
+
     let viewModel: VerifivationResultsViewModel
-    
-    init(viewModel: VerifivationResultsViewModel) {
+    let callbackUrl: String?
+
+    init(viewModel: VerifivationResultsViewModel, callbackUrl: String? = nil) {
         self.viewModel = viewModel
+        self.callbackUrl = callbackUrl
         super.init(nibName: "VerifivationResultsViewController", bundle: nil)
     }
     
@@ -80,8 +82,28 @@ class VerifivationResultsViewController: UIViewController {
     }
 
     @IBAction func onClickConfirm(_ sender: Any) {
+        openCallbackIfNeeded()
         CustomTabBarController.selectIndexSubject.send(0)
         dismiss(animated: true)
+    }
+
+    private func openCallbackIfNeeded() {
+        print("[callbackUrl] raw=\(callbackUrl ?? "nil")")
+        guard let callbackUrl = callbackUrl else { return }
+
+        let credential = viewModel.repository.verifyResp.groupList
+            .flatMap { $0.cards }
+            .first(where: { $0.isSelect })?
+            .card.vc.credential ?? ""
+
+        var allowedChars = CharacterSet.urlQueryAllowed
+        allowedChars.remove(charactersIn: "&=+")
+        let encoded = credential.addingPercentEncoding(withAllowedCharacters: allowedChars) ?? ""
+
+        let finalString = encoded.isEmpty ? callbackUrl : "\(callbackUrl)?vc=\(encoded)"
+        guard let url = URL(string: finalString) else { return }
+        print("[callbackUrl] opening \(url.absoluteString)")
+        UIApplication.shared.open(url, options: [:], completionHandler: nil)
     }
 }
 

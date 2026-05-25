@@ -23,8 +23,8 @@ class CustomTabBarViewModel: BaseViewModel, CallTabbarProtocol {
     let isLoadingSubject = PassthroughSubject<Bool, Never>()
     let parseQRCodeErrorSubject = PassthroughSubject<String, Never>()
     let verifiableCredentialErrorSubject = PassthroughSubject<(String, Bool), Never>()
-    let verifiableCredentialSuccessSubject = PassthroughSubject<(ApplyVCDataResponse, String, Data?, String, VerifiableCredentailResult?, Bool), Never>()
-    let verifiablePresentaionSuccessSubject = PassthroughSubject<(VerifiableData, ParseVPDataResponse, [DwModa201iCustomField], VerifiablePresentationResult), Never>()
+    let verifiableCredentialSuccessSubject = PassthroughSubject<(ApplyVCDataResponse, String, Data?, String, VerifiableCredentailResult?, Bool, String?), Never>()
+    let verifiablePresentaionSuccessSubject = PassthroughSubject<(VerifiableData, ParseVPDataResponse, [DwModa201iCustomField], VerifiablePresentationResult, String?), Never>()
     let showScanVCPassthroughSubject = PassthroughSubject<Void, Never>()
     let showAppSettingAlertPassthroughSubject = PassthroughSubject<Void, Never>()
     let regeneratePassthroughSubject = PassthroughSubject<Void, Never>()
@@ -80,12 +80,22 @@ class CustomTabBarViewModel: BaseViewModel, CallTabbarProtocol {
     }
     
     private func getVerifiableCredential(qrcode: String, otp: String, isShowFullScreen: Bool) {
+        // Extract openac_callback before passing qrcode to the SDK so the extra
+        // param doesn't interfere with the OID4VCI credential-offer parsing.
+        var cleanQrcode = qrcode
+        var openacCallback: String? = nil
+        if var components = URLComponents(string: qrcode),
+           let idx = components.queryItems?.firstIndex(where: { $0.name == "openac_callback" }) {
+            openacCallback = components.queryItems?.remove(at: idx).value
+            cleanQrcode = components.string ?? qrcode
+        }
+
         Task { [weak self] in
             guard let self else { return }
 
             await MainActor.run { self.isLoadingSubject.send(true) }
             do {
-                let verifiableCredential = try await repository.getVerifiableCredential(qrcode: qrcode, otp: otp)
+                let verifiableCredential = try await repository.getVerifiableCredential(qrcode: cleanQrcode, otp: otp)
                 
                 let bgURI = verifiableCredential.credentialDefinition.display.first?.backgroundImage?.uri ?? ""
 
@@ -162,7 +172,7 @@ class CustomTabBarViewModel: BaseViewModel, CallTabbarProtocol {
                 
                 self.isLoadingSubject.send(false)
                 self.verifiableCredentialSuccessSubject.send(
-                    (verifiableCredential, orgName, cardImageData, displayName, verifyResult, isShowFullScreen)
+                    (verifiableCredential, orgName, cardImageData, displayName, verifyResult, isShowFullScreen, openacCallback)
                 )
             } catch {
                 await MainActor.run {
@@ -177,17 +187,28 @@ class CustomTabBarViewModel: BaseViewModel, CallTabbarProtocol {
     
     private func getVerifiablePresentation(qrcode: String,
                                            fields: [DwModa201iCustomField] = [],
-                                           verifiablePresentationResult: VerifiablePresentationResult) {
+                                           verifiablePresentationResult: VerifiablePresentationResult,
+                                           openacCallback: String? = nil) {
+        var cleanQrcode = qrcode
+        var callbackUrl = openacCallback
+        if callbackUrl == nil,
+           var components = URLComponents(string: qrcode),
+           let idx = components.queryItems?.firstIndex(where: { $0.name == "openac_callback" }) {
+            callbackUrl = components.queryItems?.remove(at: idx).value
+            cleanQrcode = components.string ?? qrcode
+        }
+        print("[getVerifiablePresentation] callbackUrl=\(callbackUrl ?? "nil"), qrcode=\(qrcode.prefix(120))")
+
         Task {
             isLoadingSubject.send(true)
             do {
-                let parseVPData = try await repository.getParseVPData(qrcode: qrcode)
+                let parseVPData = try await repository.getParseVPData(qrcode: cleanQrcode)
                 let verifyResp = await repository.getMatchVCForPresentaion(parseVPData: parseVPData)
                 isLoadingSubject.send(false)
                 if verifyResp.groupList.isEmpty {
                     parseQRCodeErrorSubject.send(NSLocalizedString("NoVerifiableCredential", comment: ""))
                 } else {
-                    verifiablePresentaionSuccessSubject.send((verifyResp, parseVPData, fields, verifiablePresentationResult))
+                    verifiablePresentaionSuccessSubject.send((verifyResp, parseVPData, fields, verifiablePresentationResult, callbackUrl))
                 }
             } catch {
                 isLoadingSubject.send(false)
