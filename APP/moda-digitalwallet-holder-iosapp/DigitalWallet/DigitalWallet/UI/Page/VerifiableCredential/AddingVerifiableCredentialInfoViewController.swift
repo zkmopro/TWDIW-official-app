@@ -27,13 +27,15 @@ class AddingVerifiableCredentialInfoViewController: BotttomSheetViewController {
     let orgName: String
     let cardImageData: Data?
     let displayName: String
-    
-    init(applyVCData: ApplyVCDataResponse, orgName: String, cardImageData: Data?, displayName: String, verifiableCredentailResult: VerifiableCredentailResult?) {
+    let callbackUrl: String?
+
+    init(applyVCData: ApplyVCDataResponse, orgName: String, cardImageData: Data?, displayName: String, verifiableCredentailResult: VerifiableCredentailResult?, callbackUrl: String? = nil) {
         self.applyVCData = applyVCData
         self.orgName = orgName
         self.cardImageData = cardImageData
         self.displayName = displayName
         self.verifiableCredentailResult = verifiableCredentailResult
+        self.callbackUrl = callbackUrl
         super.init(nibName: "AddingVerifiableCredentialInfoViewController", bundle: nil)
     }
     
@@ -124,10 +126,23 @@ class AddingVerifiableCredentialInfoViewController: BotttomSheetViewController {
             CustomTabBarController.selectIndexSubject.send(0)
         }
     }
-    
+
     @IBAction func onClickConfirm(_ sender: Any) {
+        openCallbackIfNeeded()
         dismiss(animated: true) {
             CustomTabBarController.selectIndexSubject.send(0)
         }
+    }
+
+    // Opens openac://zkproof?vc=<sdJwt> so the OpenAC app receives the
+    // vc+sd-jwt credential that was just issued.
+    private func openCallbackIfNeeded() {
+        guard let callbackUrl = callbackUrl else { return }
+        var allowedChars = CharacterSet.urlQueryAllowed
+        allowedChars.remove(charactersIn: "&=+")
+        let encoded = applyVCData.credential
+            .addingPercentEncoding(withAllowedCharacters: allowedChars) ?? ""
+        guard let url = URL(string: "\(callbackUrl)?vc=\(encoded)") else { return }
+        UIApplication.shared.open(url, options: [:], completionHandler: nil)
     }
 }
